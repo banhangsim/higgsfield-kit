@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실무에서 쓰는 힉스필드 — 수강생 자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D1D1F;--sub:#424245;--mut:#6E6E73;--hair:#D2D2D7;--bg:#F5F5F7;--blue:#0066CC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR',-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:40px 22px 80px}
+header .eb{color:var(--blue);font-weight:700;font-size:14px;margin:0}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:6px 0 10px;font-weight:900;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:10px 0;z-index:5}
+nav a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--bg);border-radius:999px;padding:7px 14px}
+nav a:hover{background:#E8E8ED}
+section{padding-top:44px}
+h2{font-size:26px;margin:0 0 6px;font-weight:900;letter-spacing:-.01em}
+h2 .n{color:var(--blue);margin-right:8px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 10px}
+.note{color:var(--mut);font-size:14px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;column-gap:12px;background:var(--bg);border-radius:14px;padding:14px 16px}
+.steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.steps b{font-size:16px} .steps span{color:var(--sub);font-size:15px}
+.copy{position:relative;margin:10px 0 14px}
+.copy .lab{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.box{margin:0;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:15px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:14px 76px 14px 16px}
+.box.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;font-weight:600;color:var(--blue)}
+.box.big{max-height:420px;overflow:auto;font-size:14px}
+.cb{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:7px 14px;cursor:pointer}
+.cb.ok{background:#1D8A3A}
+.card{border:1px solid var(--hair);border-radius:16px;padding:18px 20px;margin:12px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+img.shot{width:100%;border:1px solid var(--hair);border-radius:12px;display:block;margin:8px 0}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.dl a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:14px;padding:16px 18px}
+.dl a b{display:block;font-size:16px} .dl a span{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0} td{border-top:1px solid var(--hair);padding:9px 6px;vertical-align:top} td:first-child{font-weight:700;width:38%}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--hair);font-size:13px;color:var(--mut)}
+a{color:var(--blue)}
+</style></head><body><div class="wrap">
+<header><p class="eb">국민대학교 홍보팀 실무 강의 · 2026.12</p><h1>실무에서 쓰는 힉스필드<br>수강생 자료</h1><p class="lead">연결 방법, 작업 지침, 시연 프롬프트를 여기서 복사해 쓰세요.</p></header>
+<nav><a href="#claude">1 Claude 연결</a><a href="#chatgpt">2 ChatGPT 연결</a><a href="#guide">3 작업 지침</a><a href="#prompts">4 시연 프롬프트</a><a href="#before">5 쓰기 전에</a><a href="#download">다운로드</a></nav>
+
+<section id="claude"><h2><span class="n">1</span>Claude에 힉스필드 연결</h2>
+<p class="note">준비물: Claude 데스크톱 앱(로그인), 힉스필드 유료 플랜(Starter 이상), 기본 브라우저</p>
+<ol class="steps"><li><b>커넥터 화면 열기</b><span><a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>를 엽니다. 앱에서는 Customize → Connectors.</span></li><li><b>사용자 지정 커넥터 추가</b><span><b>Add</b> → <b>Add custom connector</b>를 누릅니다.</span></li><li><b>이름과 주소 입력</b><span>이름은 Higgsfield, 주소는 아래를 복사해 붙여넣기. 끝의 /mcp까지.</span></li><li><b>연결하고 로그인</b><span>Connect → 브라우저에 힉스필드 로그인 창 → 로그인 후 허용 → Claude로 돌아오기.</span></li><li><b>새 채팅에서 확인</b><span>입력창의 도구(커넥터) 메뉴에서 Higgsfield가 켜져 있는지 봅니다.</span></li></ol>
+<div class="copy"><span class="lab">커넥터 주소</span><pre class="box mono" id="c1">https://mcp.higgsfield.ai/mcp</pre><button class="cb" data-t="c1">복사</button></div>
+<div class="copy"><span class="lab">연결 테스트 — 크레딧 0. 잔액 숫자가 나오면 성공</span><pre class="box" id="c2">힉스필드 내 크레딧 잔액 알려줘</pre><button class="cb" data-t="c2">복사</button></div>
+<p class="note">처음 한 번은 도구 사용 허락을 물을 수 있습니다. 허용을 누르세요. 무료 플랜은 사용자 지정 커넥터를 1개까지 추가할 수 있습니다.</p>
+</section>
+
+<section id="chatgpt"><h2><span class="n">2</span>ChatGPT에 힉스필드 연결</h2>
+<p class="note">주소를 붙여 넣지 않고, 공식 플러그인을 추가합니다.</p>
+<ol class="steps"><li><b>플러그인 화면 열기</b><span>ChatGPT 앱에서 Settings → Plugins.</span></li><li><b>Higgsfield 찾아서 추가</b><span>검색창에 Higgsfield → 공식 플러그인(Higgsfield AI, Inc.)의 Add.</span></li><li><b>로그인하고 허용</b><span>브라우저 로그인 창에서 로그인 후 허용 → ChatGPT로 돌아오기.</span></li><li><b>새 대화에서 시작</b><span>연결된 상태로 바로 씁니다.</span></li></ol>
+<div class="copy"><span class="lab">연결 테스트</span><pre class="box" id="c3">힉스필드 내 크레딧 잔액 알려줘</pre><button class="cb" data-t="c3">복사</button></div>
+<p class="note">음성·음악 생성은 ChatGPT에서 안 됩니다. 같은 힉스필드 계정이면 크레딧도 같은 통에서 빠집니다.</p>
+</section>
+
+<section id="guide"><h2><span class="n">3</span>작업 지침 넣기</h2>
+<p>넣어 두면 Claude·ChatGPT가 처음부터 <b>견적 확인 · 글자는 코드로 · 배너 살리기</b> 순서로 일합니다.</p>
+<ol class="steps"><li><b>설정 두 개 켜기 <span class="tag">Claude만</span></b><span>설정 → 기능 → <b>파일 생성 및 편집</b>, 그 아래 <b>파일 생성 중 인터넷 사용</b>. ChatGPT는 켤 것 없음.</span></li><li><b>프로젝트 지침에 붙여넣기</b><span>프로젝트를 새로 만들고 지침(Instructions)에 아래 문구 전체. 프로젝트를 못 쓰면 새 대화 첫 메시지로.</span></li><li><b>“점검부터 해줘”</b><span>결과 파일을 못 가져온다고 하면, 결과 링크에서 내려받아 대화에 첨부.</span></li></ol>
+<img class="shot" src="settings_files.png" alt="Claude 설정 기능 화면에서 파일 생성 및 편집, 파일 생성 중 인터넷 사용 토글">
+<div class="copy"><span class="lab">작업 지침 전문</span><pre class="box big" id="c4">[힉스필드 작업 지침]
+너는 홍보 영상·카드뉴스 제작을 돕는다. 영상·이미지·음성은 Higgsfield 커넥터로 만들고, 자르기·합성·글자 얹기·편집은 코드 실행으로 직접 처리한다.
+
+■ 첫 작업 전 점검
+1. 코드 실행이 되는지 간단한 코드로 확인한다. 안 되면 작업을 멈추고 이렇게 안내한다:
+   &quot;설정 → 기능 → &#x27;파일 생성 및 편집&#x27;(예전 이름: 코드 실행 및 파일 생성)을 켠 뒤 새 대화를 열어 주세요.&quot;
+2. Higgsfield 크레딧 잔액을 조회해 연결을 확인한다. 안 되면 커넥터 연결부터 안내한다.
+
+■ 크레딧
+- 생성 전에는 반드시 모델·길이·비율·예상 크레딧을 보여 주고, &quot;진행&quot; 답을 받은 뒤 만든다.
+- 정지 이미지 한 장, 글자·자막·숫자·도형 모션은 Higgsfield를 쓰지 않고 코드로 만든다.
+- 다시 뽑을 때는 무엇을 바꾸는지 먼저 말한다. 작은 수정은 코드로 고쳐 크레딧을 쓰지 않는다.
+- 결과를 줄 때 이번에 쓴 크레딧 합계를 한 줄로 알린다.
+
+■ 결과 파일 가져오기
+- 생성이 끝나면 결과 파일을 코드 환경으로 내려받아 이어서 작업한다.
+- 내려받기가 막히면(네트워크 차단) 다른 방법으로 우회하지 말고 이렇게 안내한다:
+  &quot;설정 → 기능 → &#x27;파일 생성 중 인터넷 사용&#x27;을 켜 주시거나, 결과 링크에서 파일을 내려받아 이 대화에 첨부해 주세요.&quot; 첨부되면 그 파일로 이어서 작업한다.
+
+■ 글자·로고
+- 한글 제목, 자막, 학교 로고·배너 글자는 AI에게 그리게 하지 않는다.
+- 사진 속 배너·간판이 AI 편집이나 영상 생성으로 뭉개지면, 원본 사진의 그 부분을 위치를 맞춰 다시 덮어 붙인다(가장자리는 부드럽게).
+- 한글 글자는 코드로 얹는다. 굵은 한글 글꼴에 테두리나 그림자를 넣어 잘 읽히게.
+
+■ 합성할 영상을 만들 때
+- 나중에 무언가를 얹을 영상은 &quot;카메라 고정&quot;으로 생성한다.
+- 사진을 바탕으로 할 때는 그 사진을 첫 장면으로 고정한다.
+- 캐릭터는 첨부한 기준 이미지(턴어라운드 시트)와 똑같이 유지하라고 프롬프트에 적는다.
+- 영상 모든 장면에 배너·로고 부분을 원본(첫 장면)에서 다시 붙인다.
+- 캐릭터가 보이지 않는 앞부분 등 쓸모없는 구간은 잘라 낸다.
+- 중간 결과는 정지컷 몇 장으로 먼저 보여 주고, 확정되면 최종 MP4로 만든다.</pre><button class="cb" data-t="c4">복사</button></div>
+</section>
+
+<section id="prompts"><h2><span class="n">4</span>시연 프롬프트</h2>
+<p class="note">재료(턴어라운드 시트, 사진 등)는 대화에 같이 첨부하세요. 영상은 뽑을 때마다 조금씩 다르게 나옵니다.</p>
+<div class="card"><h3 style="margin-top:0">시연 A · 표정 슬롯머신</h3><p class="note">재료: 턴어라운드 시트, 표정 이미지 9종(배경 없는 PNG)</p><div class="copy"><pre class="box" id="c5">첨부한 미스터 닥터 턴어라운드 시트를 기준으로 Higgsfield에서 영상 만들어줘.
+① 미스터 닥터 정면, 세로 9:16, 6초. 카메라는 고정, 얼굴은 비워 둬.
+② 첨부한 표정 9종을 얼굴 크기에 맞게 잘라줘.
+③ 얼굴 위에서 표정이 슬롯머신처럼 계속 돌게 합성해줘. 넘어가는 시간 0.3초, 머무는 시간 0.35초, 끝없이 반복.
+생성하기 전에 크레딧 견적부터 보여줘.</pre><button class="cb" data-t="c5">복사</button></div></div>
+<div class="card"><h3 style="margin-top:0">시연 B · 카드뉴스 4:5 표지</h3><p class="note">재료: 촬영한 사진 1장, 턴어라운드 시트</p><div class="copy"><pre class="box" id="c6">① 첨부한 정문 사진을 눈 쌓인 겨울로 바꿔줘. 배너 글자는 원본 사진에서 그대로 살려.
+② 그 사진을 첫 장면으로 고정하고, 미스터 닥터(턴어라운드 시트 그대로)가 내리막을 눈썰매로 내려오는 세로 8초 영상. 카메라 고정.
+③ 영상을 카드뉴스 4:5로 잘라서, 아래 눈밭에 제목 “국민대 겨울방학 눈썰매 꿀자리”, 부제 “캠퍼스 눈썰매 스팟 추천”, “넘겨서 확인”을 코드로 얹어줘.
+생성하기 전에 크레딧 견적부터 보여줘.</pre><button class="cb" data-t="c6">복사</button></div></div>
+<div class="card"><h3 style="margin-top:0">시연 B-1 · 방학 릴스 <span class="note">(B와 같은 대화에서)</span></h3><div class="copy"><pre class="box" id="c7">① 시연 B 영상을 세로 9:16 그대로 써줘.
+② 미스터 닥터가 가까워질수록 “방학” 글자가 나타났다 사라지며 점점 커지게 코드로 얹어줘.
+③ 개구쟁이 어린이 목소리로 “방학!”을 외치게. 갈수록 크고 신나게.
+생성하기 전에 크레딧 견적부터 보여줘.</pre><button class="cb" data-t="c7">복사</button></div></div>
+<h3>그대로 따라 쓰는 주문 2개</h3>
+<div class="copy"><span class="lab">캐릭터 고정 — 첫 한 번</span><pre class="box" id="c8">첨부한 턴어라운드 시트를 힉스필드 엘리먼트로 등록해줘. 앞으로 만드는 영상은 모두 이 캐릭터로.</pre><button class="cb" data-t="c8">복사</button></div>
+<div class="copy"><span class="lab">영상 주문 — 매번</span><pre class="box" id="c9">세로 9:16, 8초. [장면을 한두 문장으로]. 만들기 전에 크레딧 견적 먼저 알려줘.</pre><button class="cb" data-t="c9">복사</button></div>
+</section>
+
+<section id="before"><h2><span class="n">5</span>쓰기 전에</h2>
+<p>채팅으로 부르는 힉스필드 생성은 전부 크레딧이 빠집니다. 주문 끝에 늘 “만들기 전에 크레딧 견적 먼저”.</p>
+<table>
+<tr><td>정지 이미지·썸네일</td><td>GPT 이미지 생성 — 크레딧 0</td></tr>
+<tr><td>정해진 움직임</td><td>타이틀, 카드뉴스 모션, 자막 → Claude·GPT가 코드로 — 크레딧 0</td></tr>
+<tr><td>살아 있는 움직임</td><td>캐릭터 연기, 실사 같은 영상 → 힉스필드</td></tr>
+</table>
+<h3>감 잡기</h3>
+<p>세로 8초 영상 1편(기본 모델) ≈ 56크레딧. Starter(월 $19, 270크레딧)면 약 4편, Plus(월 $59, 1,200크레딧)는 영상이 몰리는 달에만. 힉스필드 웹의 ‘무제한’ 모델도 채팅으로 부르면 크레딧이 빠집니다.</p>
+<h3>막힐 때</h3>
+<table>
+<tr><td>커넥터·플러그인이 안 보임</td><td>앱을 완전히 종료했다 다시 열고, 새 채팅에서 확인</td></tr>
+<tr><td>로그인 창이 안 뜸</td><td>브라우저 팝업 차단을 풀고 로그인 단계를 다시</td></tr>
+<tr><td>플랜·권한 오류</td><td>힉스필드 계정이 유료 플랜인지 확인</td></tr>
+<tr><td>결과가 안 나옴</td><td>영상은 몇 분 걸립니다. “진행 상황 확인해줘”</td></tr>
+</table>
+</section>
+
+<section id="download"><h2>다운로드</h2>
+<div class="dl"><a href="higgsfield-connect-guide.pdf" download><b>연결 가이드 PDF</b><span>A4 4쪽 · 인쇄용</span></a><a href="higgsfield-guide.txt" download><b>작업 지침 TXT</b><span>프로젝트 지침에 붙여넣기용</span></a></div>
+</section>
+
+<footer>반항심디자인스튜디오 · 국민대학교 홍보팀 실무 강의 · 2026.12 · 요금·크레딧·메뉴 이름은 2026년 12월 기준이며 바뀔 수 있습니다.</footer>
+</div>
+<script>
+document.querySelectorAll('.cb').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).innerText;var done=function(){b.textContent='복사됨';b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok');},1600);};
+try{navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}catch(e){fallback(t);done();}});});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+</script>
+</body></html>
